@@ -1,38 +1,42 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --font-display: "DM Serif Display", serif;
-  --font-ui: "DM Sans", sans-serif;
-  --font-mono: "DM Mono", monospace;
-  --font-family-sans: "DM Sans", sans-serif;
-  --font-family-mono: "DM Mono", monospace;
+  --font-display: 'DM Serif Display', serif;
+  --font-ui: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-family-sans: 'DM Sans', sans-serif;
+  --font-family-mono: 'DM Mono', monospace;
 }
 
 :root {
-  --navy:   #0F2854;
-  --blue:   #1C4D8D;
-  --mid:    #4988C4;
-  --sky:    #BDE8F5;
+  --navy: #0f2854;
+  --blue: #1c4d8d;
+  --mid: #4988c4;
+  --sky: #bde8f5;
 
-  --col-IS:  #4988C4;
-  --col-UTU: #64CCC5;
-  --col-FS:  #7B68EE;
-  --col-ASO: #F4A261;
+  --col-IS: #4988c4;
+  --col-UTU: #64ccc5;
+  --col-FS: #7b68ee;
+  --col-ASO: #f4a261;
 
-  --bg:      #07172e;
-  --bg2:     #0d2040;
-  --border:  #1e3a5f;
-  --text:    #e8f4fd;
-  --muted:   #7aa3c8;
+  --bg: #07172e;
+  --bg2: #0d2040;
+  --border: #1e3a5f;
+  --text: #e8f4fd;
+  --muted: #7aa3c8;
 
   color-scheme: dark;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   height: 100%;
   margin: 0;
   padding: 0;
@@ -41,7 +45,7 @@ html, body, #root {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

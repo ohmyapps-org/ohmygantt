@@ -18,14 +18,9 @@ function TooltipContent({ item }: { item: GanttItem }) {
   return (
     <div className="space-y-1.5 min-w-[200px]">
       <div className="font-medium text-[#e8f4fd]">{item.title}</div>
-      {item.description && (
-        <p className="text-xs text-[#7aa3c8] leading-relaxed">{item.description}</p>
-      )}
+      {item.description && <p className="text-xs text-[#7aa3c8] leading-relaxed">{item.description}</p>}
       <div className="flex items-center gap-1.5">
-        <div
-          className="h-2 w-2 rounded-sm"
-          style={{ backgroundColor: getCodeColor(item.code) }}
-        />
+        <div className="h-2 w-2 rounded-sm" style={{ backgroundColor: getCodeColor(item.code) }} />
         <span className="text-[#7aa3c8]">{item.code}</span>
         <span className="text-[#1e3a5f]">·</span>
         <span className="text-[#7aa3c8]">{item.status}</span>
@@ -106,11 +101,7 @@ export default function GanttBar({ item, left, width, rowHeight }: Props) {
     <Tooltip content={<TooltipContent item={item} />} side="top">
       <div style={style}>
         <div style={progressStyle} />
-        {width > 40 && (
-          <span style={labelStyle}>
-            #{item.issueNumber}
-          </span>
-        )}
+        {width > 40 && <span style={labelStyle}>#{item.issueNumber}</span>}
       </div>
     </Tooltip>
   )

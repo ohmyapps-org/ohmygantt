@@ -18,9 +18,9 @@ export type Dependency = {
 
 export type CalendarConfig = {
   country: string | null
-  customDays: string[]                              // ISO dates YYYY-MM-DD, one-off
-  recurringDays: Array<{ month: number; day: number }>  // annual recurrence (1-indexed)
-  weekendDays: number[]                             // 0=Sun … 6=Sat
+  customDays: string[] // ISO dates YYYY-MM-DD, one-off
+  recurringDays: Array<{ month: number; day: number }> // annual recurrence (1-indexed)
+  weekendDays: number[] // 0=Sun … 6=Sat
 }
 
 export const DEFAULT_CALENDAR: CalendarConfig = {

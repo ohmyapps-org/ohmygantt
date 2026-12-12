@@ -29,7 +29,14 @@ export type ProjectFieldValue =
   | { __typename?: string; date: string; field: { name: string } }
   | { __typename?: string; name: string; field: { name: string } }
   | { __typename?: string; number: number; field: { name: string } }
-  | { __typename?: string; iterationId: string; title: string; startDate: string; duration: number; field: { name: string } }
+  | {
+      __typename?: string
+      iterationId: string
+      title: string
+      startDate: string
+      duration: number
+      field: { name: string }
+    }
 
 export type Assignee = { login: string; avatarUrl: string }
 export type Label = { name: string; color: string }
@@ -62,10 +69,7 @@ export type ProjectData = {
   }
 }
 
-export async function githubQuery<T>(
-  query: string,
-  variables: Record<string, unknown> = {}
-): Promise<T> {
+export async function githubQuery<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
   const res = await fetch('/api/github', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

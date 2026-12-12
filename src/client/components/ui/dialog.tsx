@@ -25,9 +25,7 @@ export function DialogContent({
         )}
       >
         <div className="mb-4 flex items-center justify-between">
-          <DialogPrimitive.Title className="text-base font-semibold text-[#e8f4fd]">
-            {title}
-          </DialogPrimitive.Title>
+          <DialogPrimitive.Title className="text-base font-semibold text-[#e8f4fd]">{title}</DialogPrimitive.Title>
           <DialogPrimitive.Close className="rounded-md p-1 text-[#7aa3c8] hover:bg-[#1e3a5f] hover:text-[#e8f4fd] transition-colors">
             <X size={16} />
           </DialogPrimitive.Close>

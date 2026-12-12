@@ -33,10 +33,10 @@ export const PROGRESS: Record<string, number> = {
 const SIZE_DAYS: Record<string, number> = { XS: 3, S: 5, M: 10, L: 15, XL: 21 }
 
 export const CODE_COLORS: Record<string, string> = {
-  IS:    '#4988C4',
-  UTU:   '#64CCC5',
-  FS:    '#7B68EE',
-  ASO:   '#F4A261',
+  IS: '#4988C4',
+  UTU: '#64CCC5',
+  FS: '#7B68EE',
+  ASO: '#F4A261',
   OTHER: '#7aa3c8',
 }
 
@@ -151,23 +151,19 @@ export function getUniqueIterations(items: GanttItem[]): string[] {
 }
 
 export function getUniqueMilestones(items: GanttItem[]): string[] {
-  return [
-    ...new Set(
-      items.map((i) => i.milestone?.title).filter((v): v is string => Boolean(v))
-    ),
-  ].sort()
+  return [...new Set(items.map((i) => i.milestone?.title).filter((v): v is string => Boolean(v)))].sort()
 }
 
 export const MANUAL_PROGRESS: Record<string, number> = {
-  todo:        0,
+  todo: 0,
   in_progress: 0.55,
-  done:        1,
+  done: 1,
 }
 
 export const MANUAL_STATUS_LABEL: Record<string, string> = {
-  todo:        'To do',
+  todo: 'To do',
   in_progress: 'In progress',
-  done:        'Done',
+  done: 'Done',
 }
 
 export function mapManualTaskToGantt(
@@ -211,9 +207,7 @@ export function mapManualTaskToGantt(
  * Compute the progress of a parent task from its direct children.
  * Returns the original progress if the task has no children in the list.
  */
-export function computeTreeProgress(
-  items: GanttItem[]
-): GanttItem[] {
+export function computeTreeProgress(items: GanttItem[]): GanttItem[] {
   const childrenMap = new Map<string, GanttItem[]>()
   for (const item of items) {
     const pid = item.parentId ?? null
@@ -244,20 +238,10 @@ export function filterItems(
   return items.filter((item) => {
     if (filters.codes.length > 0 && !filters.codes.includes(item.code)) return false
     if (filters.statuses.length > 0 && !filters.statuses.includes(item.status)) return false
-    if (
-      filters.assignees.length > 0 &&
-      !item.assignees.some((a) => filters.assignees.includes(a.login))
-    )
+    if (filters.assignees.length > 0 && !item.assignees.some((a) => filters.assignees.includes(a.login))) return false
+    if (filters.iterations.length > 0 && (item.iteration === null || !filters.iterations.includes(item.iteration)))
       return false
-    if (
-      filters.iterations.length > 0 &&
-      (item.iteration === null || !filters.iterations.includes(item.iteration))
-    )
-      return false
-    if (
-      filters.milestones.length > 0 &&
-      (!item.milestone?.title || !filters.milestones.includes(item.milestone.title))
-    )
+    if (filters.milestones.length > 0 && (!item.milestone?.title || !filters.milestones.includes(item.milestone.title)))
       return false
     return true
   })

@@ -80,7 +80,7 @@ export default function TrelloViewRoute() {
       }
 
       const result = await res.json()
-      setData((prev) => prev ? { ...prev, name: result.boardName, items: result.items } : prev)
+      setData((prev) => (prev ? { ...prev, name: result.boardName, items: result.items } : prev))
       setShowRefreshForm(false)
       setApiKey('')
       setToken('')
@@ -101,9 +101,7 @@ export default function TrelloViewRoute() {
           ? new Date(new Date(item.due).getTime() - 7 * 86400000)
           : now
 
-      const end = item.due
-        ? new Date(item.due)
-        : new Date(now.getTime() + 7 * 86400000)
+      const end = item.due ? new Date(item.due) : new Date(now.getTime() + 7 * 86400000)
 
       const listNameLower = (item.listName ?? '').toLowerCase()
       let status: string
@@ -157,9 +155,7 @@ export default function TrelloViewRoute() {
           <BarChart2 size={20} className="text-[#4988C4]" />
           <span className="font-semibold text-sm tracking-wide">Gantt</span>
           <span className="text-[#1e3a5f]">/</span>
-          <span className="text-sm text-[#e8f4fd] font-medium">
-            {data?.name ?? 'Trello Board'}
-          </span>
+          <span className="text-sm text-[#e8f4fd] font-medium">{data?.name ?? 'Trello Board'}</span>
         </div>
         <div className="flex items-center gap-3">
           <Badge variant="outline" className="text-xs text-[#7aa3c8] border-[#1e3a5f]">
@@ -210,9 +206,7 @@ export default function TrelloViewRoute() {
               )}
             </Button>
           </form>
-          {refreshError && (
-            <p className="mt-2 text-xs text-red-400">{refreshError}</p>
-          )}
+          {refreshError && <p className="mt-2 text-xs text-red-400">{refreshError}</p>}
         </div>
       )}
 

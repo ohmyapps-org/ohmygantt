@@ -96,6 +96,9 @@ const server = Bun.serve({
 
 console.log(`Server running on http://localhost:${PORT}`)
 
-const shutdown = () => { server.stop(true); process.exit(0) }
+const shutdown = () => {
+  server.stop(true)
+  process.exit(0)
+}
 process.on('SIGINT', shutdown)
 process.on('SIGTERM', shutdown)

@@ -62,7 +62,10 @@ function DepBadge({
       />
       <span className="text-[#7aa3c8]">d</span>
       <button
-        onClick={(e) => { e.stopPropagation(); onRemove() }}
+        onClick={(e) => {
+          e.stopPropagation()
+          onRemove()
+        }}
         className="text-[#7aa3c8] hover:text-red-400 transition-colors ml-0.5"
       >
         <X size={9} />
@@ -123,9 +126,7 @@ export default function DependencySelect({ value, availableDeps, taskId, onChang
         </button>
       </PopoverTrigger>
       <PopoverContent className="p-1 min-w-[220px]" sideOffset={4}>
-        <p className="px-2 py-1 text-[10px] text-[#7aa3c8] border-b border-[#1e3a5f] mb-1">
-          Add dependency
-        </p>
+        <p className="px-2 py-1 text-[10px] text-[#7aa3c8] border-b border-[#1e3a5f] mb-1">Add dependency</p>
         <div className="max-h-48 overflow-auto">
           {filtered.map((dep) => {
             const isSelected = selectedIds.has(dep.id)
@@ -142,9 +143,7 @@ export default function DependencySelect({ value, availableDeps, taskId, onChang
             )
           })}
           {filtered.filter((d) => !selectedIds.has(d.id)).length === 0 && (
-            <p className="px-2 py-4 text-xs text-center text-[#7aa3c8]">
-              No more tasks available
-            </p>
+            <p className="px-2 py-4 text-xs text-center text-[#7aa3c8]">No more tasks available</p>
           )}
         </div>
         {value.length > 0 && (
@@ -152,9 +151,7 @@ export default function DependencySelect({ value, availableDeps, taskId, onChang
             <p className="px-2 py-1 text-[10px] text-[#7aa3c8] border-t border-[#1e3a5f] mt-1">
               Type legend: FS=Finish→Start, SS=Start→Start, FF=Finish→Finish, SF=Start→Finish
             </p>
-            <p className="px-2 pb-1 text-[10px] text-[#7aa3c8]">
-              Lag (days): positive=delay, negative=lead
-            </p>
+            <p className="px-2 pb-1 text-[10px] text-[#7aa3c8]">Lag (days): positive=delay, negative=lead</p>
           </>
         )}
       </PopoverContent>

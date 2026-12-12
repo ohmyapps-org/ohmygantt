@@ -39,7 +39,9 @@ export default function ShareRoute() {
         if (!cancelled) setLoading(false)
       })
 
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [shareId])
 
   if (loading) {
@@ -68,9 +70,7 @@ export default function ShareRoute() {
           <BarChart2 size={20} className="text-[#4988C4]" />
           <span className="font-semibold text-sm tracking-wide">Gantt</span>
           <span className="text-[#1e3a5f]">/</span>
-          <span className="text-sm text-[#e8f4fd] font-medium">
-            {data?.title ?? 'Shared view'}
-          </span>
+          <span className="text-sm text-[#e8f4fd] font-medium">{data?.title ?? 'Shared view'}</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-[#7aa3c8]">
           <ExternalLink size={12} />

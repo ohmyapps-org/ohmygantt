@@ -1,10 +1,4 @@
-import {
-  generateState,
-  validateState,
-  buildAuthUrl,
-  exchangeCode,
-  fetchGithubUser,
-} from '../lib/oauth'
+import { generateState, validateState, buildAuthUrl, exchangeCode, fetchGithubUser } from '../lib/oauth'
 import {
   createSession,
   deleteSession,
@@ -87,10 +81,9 @@ export async function handleAuth(req: Request): Promise<Response | null> {
         headers: { 'Content-Type': 'application/json' },
       })
     }
-    return new Response(
-      JSON.stringify({ login: session.login, avatarUrl: session.avatarUrl, name: session.name }),
-      { headers: { 'Content-Type': 'application/json' } }
-    )
+    return new Response(JSON.stringify({ login: session.login, avatarUrl: session.avatarUrl, name: session.name }), {
+      headers: { 'Content-Type': 'application/json' },
+    })
   }
 
   return null

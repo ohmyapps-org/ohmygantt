@@ -25,7 +25,9 @@ export default function ProjectSettings({ calendar, onCalendarChange }: Props) {
 
   useEffect(() => {
     if (!open) return
-    getCalendarPresets().then(setPresets).catch(() => {})
+    getCalendarPresets()
+      .then(setPresets)
+      .catch(() => {})
   }, [open])
 
   async function save(patch: Partial<CalendarConfig>) {

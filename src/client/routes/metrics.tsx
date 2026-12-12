@@ -57,11 +57,7 @@ export default function MetricsRoute() {
   return (
     <Shell>
       <div className="mx-auto max-w-4xl px-6 py-6">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-        >
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
           <div className="mb-5 flex items-center gap-3">
             <Button
               variant="ghost"
@@ -73,7 +69,7 @@ export default function MetricsRoute() {
             </Button>
             <div>
               <h1 className="text-sm font-semibold text-[#e8f4fd]">
-                {isLoading ? 'Loading...' : (projectTitle || 'Metrics')}
+                {isLoading ? 'Loading...' : projectTitle || 'Metrics'}
               </h1>
               <p className="text-xs text-[#7aa3c8]">Project progress overview</p>
             </div>
@@ -90,31 +86,10 @@ export default function MetricsRoute() {
           ) : (
             <div className="space-y-5">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <StatCard
-                  icon={GitBranch}
-                  label="Total items"
-                  value={total}
-                  color="#4988C4"
-                />
-                <StatCard
-                  icon={CheckCircle2}
-                  label="Completed"
-                  value={`${done} (${pct}%)`}
-                  color="#64CCC5"
-                />
-                <StatCard
-                  icon={Clock}
-                  label="In progress"
-                  value={inProgress}
-                  color="#7B68EE"
-                />
-                <StatCard
-                  icon={AlertCircle}
-                  label="Overdue"
-                  value={noDate}
-                  sub="past end date"
-                  color="#F4A261"
-                />
+                <StatCard icon={GitBranch} label="Total items" value={total} color="#4988C4" />
+                <StatCard icon={CheckCircle2} label="Completed" value={`${done} (${pct}%)`} color="#64CCC5" />
+                <StatCard icon={Clock} label="In progress" value={inProgress} color="#7B68EE" />
+                <StatCard icon={AlertCircle} label="Overdue" value={noDate} sub="past end date" color="#F4A261" />
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">

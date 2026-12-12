@@ -60,12 +60,7 @@ export default function ManualGanttRoute() {
     <div className="flex h-screen flex-col bg-[#07172e] text-[#e8f4fd]">
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-[#1e3a5f] bg-[#07172e] px-5">
         <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => navigate('/')}
-            className="h-8 w-8 text-[#7aa3c8]"
-          >
+          <Button variant="ghost" size="icon" onClick={() => navigate('/')} className="h-8 w-8 text-[#7aa3c8]">
             <ArrowLeft size={16} />
           </Button>
           <Link to="/" className="flex items-center gap-2 text-[#e8f4fd] hover:text-white">
@@ -73,9 +68,7 @@ export default function ManualGanttRoute() {
           </Link>
           <span className="text-[#1e3a5f]">/</span>
           <div>
-            <h1 className="text-sm font-semibold text-[#e8f4fd]">
-              {project?.title ?? 'Manual Project'}
-            </h1>
+            <h1 className="text-sm font-semibold text-[#e8f4fd]">{project?.title ?? 'Manual Project'}</h1>
             <p className="text-xs text-[#7aa3c8]">
               {items.length} of {allItems.length} items
             </p>
@@ -111,9 +104,7 @@ export default function ManualGanttRoute() {
                 onClick={() =>
                   setFilters((f) => ({
                     ...f,
-                    statuses: f.statuses.includes(s)
-                      ? f.statuses.filter((x) => x !== s)
-                      : [...f.statuses, s],
+                    statuses: f.statuses.includes(s) ? f.statuses.filter((x) => x !== s) : [...f.statuses, s],
                   }))
                 }
                 className={`rounded-sm px-2 py-0.5 text-xs font-medium transition-colors ${
@@ -138,9 +129,7 @@ export default function ManualGanttRoute() {
 
       <div className="flex-1 overflow-hidden">
         {items.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-sm text-[#7aa3c8]">
-            No tasks to display.
-          </div>
+          <div className="flex h-full items-center justify-center text-sm text-[#7aa3c8]">No tasks to display.</div>
         ) : (
           <GanttChart items={items} calendar={project?.calendar} />
         )}

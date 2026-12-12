@@ -92,7 +92,7 @@ export async function handleShare(req: Request): Promise<Response | null> {
       {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
-      },
+      }
     )
   }
 

@@ -48,9 +48,7 @@ export default function ManualSharedRoute() {
           <BarChart2 size={20} className="text-[#4988C4]" />
           <span className="font-semibold text-sm tracking-wide">Gantt</span>
           <span className="text-[#1e3a5f]">/</span>
-          <span className="text-sm text-[#e8f4fd] font-medium">
-            {data?.title ?? 'Shared Project'}
-          </span>
+          <span className="text-sm text-[#e8f4fd] font-medium">{data?.title ?? 'Shared Project'}</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-[#7aa3c8]">
           <ExternalLink size={12} />

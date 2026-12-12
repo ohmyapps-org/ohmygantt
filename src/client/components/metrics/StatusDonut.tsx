@@ -26,22 +26,10 @@ export default function StatusDonut({ items }: Props) {
     <div className="flex flex-col">
       <div className="mb-1 text-sm font-medium text-[#e8f4fd]">Status distribution</div>
       <ResponsiveContainer width="100%" height={240}>
-        <PieChart className='mt-5'>
-          <Pie
-            data={data}
-            cx="50%"
-            cy="45%"
-            innerRadius={55}
-            outerRadius={85}
-            paddingAngle={2}
-            dataKey="value"
-          >
+        <PieChart className="mt-5">
+          <Pie data={data} cx="50%" cy="45%" innerRadius={55} outerRadius={85} paddingAngle={2} dataKey="value">
             {data.map((entry) => (
-              <Cell
-                key={entry.name}
-                fill={STATUS_COLORS[entry.name] ?? '#1e3a5f'}
-                stroke="transparent"
-              />
+              <Cell key={entry.name} fill={STATUS_COLORS[entry.name] ?? '#1e3a5f'} stroke="transparent" />
             ))}
           </Pie>
           <Tooltip
@@ -57,9 +45,7 @@ export default function StatusDonut({ items }: Props) {
           <Legend
             iconType="circle"
             iconSize={8}
-            formatter={(value) => (
-              <span style={{ color: '#7aa3c8', fontSize: 12 }}>{value}</span>
-            )}
+            formatter={(value) => <span style={{ color: '#7aa3c8', fontSize: 12 }}>{value}</span>}
           />
         </PieChart>
       </ResponsiveContainer>

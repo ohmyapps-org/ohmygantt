@@ -16,7 +16,14 @@ function toggle(arr: string[], value: string): string[] {
   return arr.includes(value) ? arr.filter((v) => v !== value) : [...arr, value]
 }
 
-export default function GanttFilters({ availableCodes, availableAssignees, availableIterations, availableMilestones, filters, onChange }: Props) {
+export default function GanttFilters({
+  availableCodes,
+  availableAssignees,
+  availableIterations,
+  availableMilestones,
+  filters,
+  onChange,
+}: Props) {
   const hasFilters =
     filters.codes.length > 0 ||
     filters.statuses.length > 0 ||
@@ -143,14 +150,12 @@ export default function GanttFilters({ availableCodes, availableAssignees, avail
       )}
 
       <div className="ml-auto flex gap-2">
-        {Object.entries({ IS: '#4988C4', UTU: '#64CCC5', FS: '#7B68EE', ASO: '#F4A261' }).map(
-          ([code, color]) => (
-            <div key={code} className="flex items-center gap-1">
-              <div className="h-2 w-2 rounded-sm" style={{ backgroundColor: color }} />
-              <span className="text-xs text-[#7aa3c8]">{code}</span>
-            </div>
-          )
-        )}
+        {Object.entries({ IS: '#4988C4', UTU: '#64CCC5', FS: '#7B68EE', ASO: '#F4A261' }).map(([code, color]) => (
+          <div key={code} className="flex items-center gap-1">
+            <div className="h-2 w-2 rounded-sm" style={{ backgroundColor: color }} />
+            <span className="text-xs text-[#7aa3c8]">{code}</span>
+          </div>
+        ))}
       </div>
     </div>
   )
