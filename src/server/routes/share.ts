@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 import { existsSync, mkdirSync } from 'fs'
-import { join, dirname } from 'path'
+import { join } from 'path'
 
 const DATA_DIR = join(import.meta.dir, '..', '..', '..', 'data')
 const DB_PATH = join(DATA_DIR, 'shared.db')
@@ -92,7 +92,7 @@ export async function handleShare(req: Request): Promise<Response | null> {
       {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
-      },
+      }
     )
   }
 

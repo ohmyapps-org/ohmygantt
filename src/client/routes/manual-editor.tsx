@@ -66,7 +66,9 @@ export default function ManualEditorRoute() {
 
   useEffect(() => {
     if (!project) return
-    const timer = setTimeout(() => { save() }, 800)
+    const timer = setTimeout(() => {
+      save()
+    }, 800)
     return () => clearTimeout(timer)
   }, [title, tasks, project, save])
 
@@ -125,9 +127,7 @@ export default function ManualEditorRoute() {
           </Link>
           <span className="text-[#1e3a5f]">/</span>
           <span className="text-sm text-[#7aa3c8]">Manual Entry</span>
-          {saveError && (
-            <span className="text-xs text-red-400 ml-2">{saveError}</span>
-          )}
+          {saveError && <span className="text-xs text-red-400 ml-2">{saveError}</span>}
         </div>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" className="gap-1.5 text-xs" onClick={save} disabled={saving}>
@@ -209,9 +209,7 @@ export default function ManualEditorRoute() {
               <tbody>
                 {tasks.map((task, idx) => (
                   <tr key={task.id} className="border-b border-[#1e3a5f]/50 last:border-0">
-                    <td className="px-3 py-2 font-mono text-xs text-[#7aa3c8] align-top pt-3.5">
-                      {idx + 1}
-                    </td>
+                    <td className="px-3 py-2 font-mono text-xs text-[#7aa3c8] align-top pt-3.5">{idx + 1}</td>
                     <td className="px-2 py-2">
                       <input
                         value={task.title}
@@ -231,9 +229,7 @@ export default function ManualEditorRoute() {
                     <td className="px-2 py-2">
                       <select
                         value={task.status}
-                        onChange={(e) =>
-                          updateTask(task.id, { status: e.target.value as ManualTask['status'] })
-                        }
+                        onChange={(e) => updateTask(task.id, { status: e.target.value as ManualTask['status'] })}
                         className="w-full rounded border border-[#1e3a5f] bg-[#07172e] px-2 py-1.5 text-xs text-[#e8f4fd] outline-none focus:border-[#4988C4] cursor-pointer"
                       >
                         <option value="todo">To do</option>
@@ -260,9 +256,7 @@ export default function ManualEditorRoute() {
                     <td className="px-2 py-2">
                       <select
                         value={task.parentId ?? ''}
-                        onChange={(e) =>
-                          updateTask(task.id, { parentId: e.target.value || null })
-                        }
+                        onChange={(e) => updateTask(task.id, { parentId: e.target.value || null })}
                         className="w-full rounded border border-[#1e3a5f] bg-[#07172e] px-2 py-1.5 text-xs text-[#e8f4fd] outline-none focus:border-[#4988C4] cursor-pointer"
                       >
                         <option value="">— root —</option>

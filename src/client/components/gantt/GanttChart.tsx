@@ -157,11 +157,35 @@ function DependencyArrows({
 
       let x1: number, y1: number, x2: number, y2: number
       switch (dep.type) {
-        case 'FS': x1 = predR; y1 = predY; x2 = succL;  y2 = succY; break
-        case 'SS': x1 = predL; y1 = predY; x2 = succL;  y2 = succY; break
-        case 'FF': x1 = predR; y1 = predY; x2 = succR;  y2 = succY; break
-        case 'SF': x1 = predL; y1 = predY; x2 = succR;  y2 = succY; break
-        default:   x1 = predR; y1 = predY; x2 = succL;  y2 = succY
+        case 'FS':
+          x1 = predR
+          y1 = predY
+          x2 = succL
+          y2 = succY
+          break
+        case 'SS':
+          x1 = predL
+          y1 = predY
+          x2 = succL
+          y2 = succY
+          break
+        case 'FF':
+          x1 = predR
+          y1 = predY
+          x2 = succR
+          y2 = succY
+          break
+        case 'SF':
+          x1 = predL
+          y1 = predY
+          x2 = succR
+          y2 = succY
+          break
+        default:
+          x1 = predR
+          y1 = predY
+          x2 = succL
+          y2 = succY
       }
 
       const dx = Math.max(Math.abs(x2 - x1) * 0.5, 24)

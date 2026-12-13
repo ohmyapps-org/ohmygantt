@@ -51,15 +51,15 @@ Open [http://localhost:5173](http://localhost:5173). The dev server runs the Bun
 
 ## Scripts
 
-| Script                 | Description                              |
-| ---------------------- | ---------------------------------------- |
-| `bun dev`              | Run API server and Vite client together  |
-| `bun run dev:client`   | Vite dev server only                     |
-| `bun run dev:server`   | Bun API server with hot reload           |
-| `bun run build`        | Production build to `dist/`              |
-| `bun run start`        | Serve the production build with Bun      |
-| `bun run typecheck`    | Run `tsc -b`                             |
-| `bun run lint`         | Run OxLint on `src/`                     |
+| Script               | Description                             |
+| -------------------- | --------------------------------------- |
+| `bun dev`            | Run API server and Vite client together |
+| `bun run dev:client` | Vite dev server only                    |
+| `bun run dev:server` | Bun API server with hot reload          |
+| `bun run build`      | Production build to `dist/`             |
+| `bun run start`      | Serve the production build with Bun     |
+| `bun run typecheck`  | Run `tsc -b`                            |
+| `bun run lint`       | Run OxLint on `src/`                    |
 
 ---
 

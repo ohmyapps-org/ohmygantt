@@ -1,10 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import {
-  githubQuery,
-  LIST_PROJECTS_QUERY,
-  LIST_ORG_PROJECTS_QUERY,
-  GET_PROJECT_ITEMS_QUERY,
-} from '@/lib/github'
+import { githubQuery, LIST_PROJECTS_QUERY, LIST_ORG_PROJECTS_QUERY, GET_PROJECT_ITEMS_QUERY } from '@/lib/github'
 import type { ProjectNode, ProjectNodeWithOwner, OrgNode, ProjectItem, ProjectData } from '@/lib/github'
 
 type ListProjectsResponse = {
@@ -39,18 +34,17 @@ export function useListProjects(login: string) {
     queryFn: async (): Promise<ListProjectsResult> => {
       const res = await githubQuery<ListProjectsResponse>(LIST_PROJECTS_QUERY, { login })
 
-      const userProjects: ProjectNodeWithOwner[] = (
-        res.data?.user?.projectsV2?.nodes ?? []
-      ).map((p) => ({ ...p, ownerLogin: login, ownerName: login }))
+      const userProjects: ProjectNodeWithOwner[] = (res.data?.user?.projectsV2?.nodes ?? []).map((p) => ({
+        ...p,
+        ownerLogin: login,
+        ownerName: login,
+      }))
 
       const orgs: OrgNode[] = res.data?.user?.organizations?.nodes ?? []
 
       const orgResults = await Promise.allSettled(
         orgs.map(async (org): Promise<ProjectNodeWithOwner[]> => {
-          const orgRes = await githubQuery<ListOrgProjectsResponse>(
-            LIST_ORG_PROJECTS_QUERY,
-            { org: org.login }
-          )
+          const orgRes = await githubQuery<ListOrgProjectsResponse>(LIST_ORG_PROJECTS_QUERY, { org: org.login })
           return (orgRes.data?.organization?.projectsV2?.nodes ?? []).map((p) => ({
             ...p,
             ownerLogin: org.login,
@@ -82,10 +76,10 @@ export function useProjectItems(projectId: string) {
       let title = ''
 
       do {
-        const res: ProjectItemsResponse = await githubQuery<ProjectItemsResponse>(
-          GET_PROJECT_ITEMS_QUERY,
-          { projectId, cursor }
-        )
+        const res: ProjectItemsResponse = await githubQuery<ProjectItemsResponse>(GET_PROJECT_ITEMS_QUERY, {
+          projectId,
+          cursor,
+        })
         const node: ProjectData | undefined = res.data?.node
         if (!node) break
         title = node.title

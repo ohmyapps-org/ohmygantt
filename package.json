@@ -1,7 +1,7 @@
 {
   "name": "gantt",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "scripts": {
     "dev": "bun scripts/dev.ts",
@@ -11,7 +11,11 @@
     "build": "vite build",
     "start": "NODE_ENV=production bun src/server/index.ts",
     "typecheck": "tsc -b",
-    "lint": "bunx oxlint src/"
+    "lint": "bunx oxlint src/",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun test --pass-with-no-tests",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run test"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.2.2",

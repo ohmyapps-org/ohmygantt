@@ -1,12 +1,4 @@
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from 'recharts'
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { startOfDay, addDays, daysBetween, formatDate } from '@/lib/dates'
 import type { GanttItem } from '@/lib/gantt'
 
@@ -47,20 +39,10 @@ export default function BurndownChart({ items }: Props) {
     <div className="flex flex-col">
       <div className="mb-1 text-sm font-medium text-[#e8f4fd]">Burndown</div>
       <ResponsiveContainer width="100%" height={200}>
-        <LineChart data={data} margin={{ top: 4, right: 8, bottom: 5, left: -16 }} className='mt-4 -ml-4'>
+        <LineChart data={data} margin={{ top: 4, right: 8, bottom: 5, left: -16 }} className="mt-4 -ml-4">
           <CartesianGrid strokeDasharray="3 3" stroke="#1e3a5f" />
-          <XAxis
-            dataKey="date"
-            tick={{ fill: '#7aa3c8', fontSize: 11 }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <YAxis
-            tick={{ fill: '#7aa3c8', fontSize: 11 }}
-            axisLine={false}
-            tickLine={false}
-            allowDecimals={false}
-          />
+          <XAxis dataKey="date" tick={{ fill: '#7aa3c8', fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fill: '#7aa3c8', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
           <Tooltip
             contentStyle={{
               backgroundColor: '#0d2040',
@@ -79,14 +61,7 @@ export default function BurndownChart({ items }: Props) {
             dot={false}
             name="Ideal"
           />
-          <Line
-            type="monotone"
-            dataKey="actual"
-            stroke="#4988C4"
-            strokeWidth={2}
-            dot={false}
-            name="Actual"
-          />
+          <Line type="monotone" dataKey="actual" stroke="#4988C4" strokeWidth={2} dot={false} name="Actual" />
         </LineChart>
       </ResponsiveContainer>
     </div>

@@ -88,7 +88,17 @@ function ShareDialog({ projectTitle, allItems }: { projectTitle: string; allItem
   }
 
   return (
-    <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) { setShareId(null); setError(null); setCopied(false) } }}>
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        setOpen(o)
+        if (!o) {
+          setShareId(null)
+          setError(null)
+          setCopied(false)
+        }
+      }}
+    >
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="gap-1.5">
           <Share2 size={14} />
@@ -101,9 +111,7 @@ function ShareDialog({ projectTitle, allItems }: { projectTitle: string; allItem
             <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#4988C4] border-t-transparent" />
           </div>
         ) : error ? (
-          <div className="rounded-lg border border-red-900 bg-red-950/30 px-4 py-3 text-sm text-red-400">
-            {error}
-          </div>
+          <div className="rounded-lg border border-red-900 bg-red-950/30 px-4 py-3 text-sm text-red-400">{error}</div>
         ) : !shareId ? (
           <div>
             <p className="mb-4 text-xs text-[#7aa3c8]">
@@ -141,7 +149,13 @@ export default function GanttRoute() {
   const navigate = useNavigate()
   const isEmbed = searchParams.get('embed') === 'true'
 
-  const [filters, setFilters] = useState<ItemFilters>({ codes: [], statuses: [], assignees: [], iterations: [], milestones: [] })
+  const [filters, setFilters] = useState<ItemFilters>({
+    codes: [],
+    statuses: [],
+    assignees: [],
+    iterations: [],
+    milestones: [],
+  })
 
   const { items, allItems, isLoading, isRefetching, error, projectTitle, refetch } = useItems(projectId, filters)
 
@@ -181,7 +195,7 @@ export default function GanttRoute() {
             </Button>
             <div>
               <h1 className="text-sm font-semibold text-[#e8f4fd]">
-                {isLoading ? 'Loading...' : (projectTitle || 'Gantt Chart')}
+                {isLoading ? 'Loading...' : projectTitle || 'Gantt Chart'}
               </h1>
               {!isLoading && (
                 <p className="text-xs text-[#7aa3c8]">

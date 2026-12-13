@@ -109,10 +109,7 @@ export function getSharedProject(
   return req(`/api/manual/shared/${shareId}`)
 }
 
-export function updateProjectCalendar(
-  projectId: string,
-  calendar: Partial<CalendarConfig>
-): Promise<ManualProject> {
+export function updateProjectCalendar(projectId: string, calendar: Partial<CalendarConfig>): Promise<ManualProject> {
   return req(`/api/manual/${projectId}/calendar`, {
     method: 'POST',
     body: JSON.stringify(calendar),

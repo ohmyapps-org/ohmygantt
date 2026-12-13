@@ -1,12 +1,4 @@
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from 'recharts'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { startOfDay } from '@/lib/dates'
 import type { GanttItem } from '@/lib/gantt'
 
@@ -26,11 +18,7 @@ function getWeekStart(date: Date): Date {
 export default function VelocityChart({ items }: Props) {
   const closed = items.filter((i) => i.status === 'Done')
   if (closed.length === 0) {
-    return (
-      <div className="flex h-40 items-center justify-center text-sm text-[#7aa3c8]">
-        No completed items yet
-      </div>
-    )
+    return <div className="flex h-40 items-center justify-center text-sm text-[#7aa3c8]">No completed items yet</div>
   }
 
   const byWeek = new Map<string, number>()
@@ -54,21 +42,10 @@ export default function VelocityChart({ items }: Props) {
     <div className="w-full">
       <div className="mb-1 text-sm font-medium text-[#e8f4fd]">Velocity (items/week)</div>
       <ResponsiveContainer width="100%" height={180}>
-        <BarChart data={sorted} margin={{   top: 4, right: 8, bottom: 4, left: -16 }} className='mt-6 -ml-4'>
-
+        <BarChart data={sorted} margin={{ top: 4, right: 8, bottom: 4, left: -16 }} className="mt-6 -ml-4">
           <CartesianGrid strokeDasharray="3 3" stroke="#1e3a5f" vertical={false} />
-          <XAxis
-            dataKey="week"
-            tick={{ fill: '#7aa3c8', fontSize: 11 }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <YAxis
-            tick={{ fill: '#7aa3c8', fontSize: 11 }}
-            axisLine={false}
-            tickLine={false}
-            allowDecimals={false}
-          />
+          <XAxis dataKey="week" tick={{ fill: '#7aa3c8', fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fill: '#7aa3c8', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
           <Tooltip
             contentStyle={{
               backgroundColor: '#0d2040',

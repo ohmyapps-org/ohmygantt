@@ -42,8 +42,12 @@ pipe(server, 'server', colors.cyan)
 pipe(client, 'client', colors.yellow)
 
 function shutdown() {
-  try { server.kill('SIGKILL') } catch {}
-  try { client.kill('SIGKILL') } catch {}
+  try {
+    server.kill('SIGKILL')
+  } catch {}
+  try {
+    client.kill('SIGKILL')
+  } catch {}
   process.exit(0)
 }
 

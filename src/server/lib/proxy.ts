@@ -21,11 +21,7 @@ function checkRateLimit(sessionId: string): boolean {
   return true
 }
 
-export async function proxyGraphQL(
-  token: string,
-  sessionId: string,
-  body: unknown
-): Promise<Response> {
+export async function proxyGraphQL(token: string, sessionId: string, body: unknown): Promise<Response> {
   if (!checkRateLimit(sessionId)) {
     return new Response(JSON.stringify({ error: 'Rate limit exceeded' }), {
       status: 429,

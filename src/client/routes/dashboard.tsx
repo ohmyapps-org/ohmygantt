@@ -20,19 +20,14 @@ function ProjectCard({ project, index }: { project: ProjectNodeWithOwner; index:
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.03, duration: 0.22 }}
     >
-      <button
-        className="w-full text-left"
-        onClick={() => navigate(`/gantt/${encodeURIComponent(project.id)}`)}
-      >
+      <button className="w-full text-left" onClick={() => navigate(`/gantt/${encodeURIComponent(project.id)}`)}>
         <Card className="cursor-pointer transition-colors hover:border-[#4988C4] hover:bg-[#0d2040]">
           <CardHeader>
             <div className="flex items-start gap-3">
               <FolderKanban size={18} className="mt-0.5 shrink-0 text-[#4988C4]" />
               <div className="min-w-0 flex-1">
                 <CardTitle className="text-sm">{project.title}</CardTitle>
-                <CardDescription className="mt-1 text-xs">
-                  Updated {timeAgo(project.updatedAt)}
-                </CardDescription>
+                <CardDescription className="mt-1 text-xs">Updated {timeAgo(project.updatedAt)}</CardDescription>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -95,11 +90,7 @@ export default function DashboardRoute() {
   return (
     <Shell>
       <div className="mx-auto max-w-3xl px-6 py-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-        >
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
           <div className="mb-6">
             <h2 className="text-lg font-semibold text-[#e8f4fd]">Projects</h2>
             <p className="text-sm text-[#7aa3c8]">Your personal and organization GitHub Projects</p>
@@ -112,10 +103,7 @@ export default function DashboardRoute() {
             transition={{ duration: 0.22 }}
             className="mb-4"
           >
-            <button
-              className="w-full text-left"
-              onClick={() => navigate('/trello/import')}
-            >
+            <button className="w-full text-left" onClick={() => navigate('/trello/import')}>
               <Card className="cursor-pointer transition-colors hover:border-[#4988C4] hover:bg-[#0d2040]">
                 <CardHeader>
                   <div className="flex items-start gap-3">
@@ -158,8 +146,8 @@ export default function DashboardRoute() {
                       : `Projects from ${blockedOrgs.length} organizations are not accessible.`}
                   </p>
                   <p className="mt-1 text-yellow-500/80">
-                    Your OAuth token may not include org access. Re-authorize to grant it, or ask an org
-                    admin to approve this app at{' '}
+                    Your OAuth token may not include org access. Re-authorize to grant it, or ask an org admin to
+                    approve this app at{' '}
                     <span className="font-mono text-xs">
                       github.com/organizations/{'<org>'}/settings/oauth_application_policy
                     </span>
@@ -171,7 +159,9 @@ export default function DashboardRoute() {
                 variant="outline"
                 size="sm"
                 className="shrink-0 border-yellow-800 bg-transparent text-yellow-400 hover:bg-yellow-900/30 hover:text-yellow-300"
-                onClick={() => { window.location.href = '/auth/github' }}
+                onClick={() => {
+                  window.location.href = '/auth/github'
+                }}
               >
                 Re-authorize
               </Button>
@@ -198,13 +188,11 @@ export default function DashboardRoute() {
             {grouped.map(({ login, name, avatarUrl, projects: ownerProjects }) => (
               <div key={login}>
                 <div className="mb-2 flex items-center gap-2 px-1">
-                  <Avatar
-                    src={avatarUrl ?? `https://github.com/${login}.png`}
-                    fallback={login}
-                    size={20}
-                  />
+                  <Avatar src={avatarUrl ?? `https://github.com/${login}.png`} fallback={login} size={20} />
                   <span className="text-xs font-medium text-[#7aa3c8]">{name}</span>
-                  <span className="text-xs text-[#1e3a5f]">{ownerProjects.length} project{ownerProjects.length !== 1 ? 's' : ''}</span>
+                  <span className="text-xs text-[#1e3a5f]">
+                    {ownerProjects.length} project{ownerProjects.length !== 1 ? 's' : ''}
+                  </span>
                 </div>
                 <div className="grid gap-2">
                   {ownerProjects.map((project, i) => (

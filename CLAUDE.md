@@ -30,22 +30,25 @@ GitHub API v4 (GraphQL)
 ```
 
 **Reglas de arquitectura irrompibles:**
+
 - El `access_token` de GitHub **nunca sale del servidor**. El cliente solo recibe y envía una cookie `session_id` httpOnly + sameSite=strict.
 - El servidor no persiste tokens en disco. La session store es in-memory. Al reiniciar el servidor, el usuario re-autentica.
 - Toda llamada GraphQL va a través del proxy `/api/github`. El cliente **nunca llama directamente** a `api.github.com`.
 - Variables de entorno del servidor: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET` (para firmar cookies), `PORT`. Nunca en el cliente.
-- Variables de entorno del cliente (VITE_*): solo `VITE_APP_URL` (la URL base pública). Nada sensible.
+- Variables de entorno del cliente (VITE\_\*): solo `VITE_APP_URL` (la URL base pública). Nada sensible.
 
 ---
 
 ## Stack
 
 ### Runtime y bundling
+
 - **Runtime:** Bun (nunca Node, nunca npm, nunca npx)
 - **Package manager:** Bun (`bun add`, `bun run`, `bun x`)
 - **Bundler/dev server:** Vite 6
 
 ### Frontend
+
 - **Framework:** React 19 (con `use`, `useTransition`, server actions solo si aplica)
 - **Lenguaje:** TypeScript estricto (`strict: true`, sin `any` explícito)
 - **Estilos:** Tailwind CSS v4 (configuración en CSS, no en `tailwind.config.js`)
@@ -57,12 +60,14 @@ GitHub API v4 (GraphQL)
 - **Animaciones:** Motion (ex Framer Motion) — solo cuando agrega valor real
 
 ### Backend
+
 - **Servidor:** Bun HTTP nativo (`Bun.serve({})`) — sin Express, sin Hono, sin Fastify
 - **Estructura:** `src/server/index.ts` como entrypoint, módulos separados por responsabilidad
 - **Sesiones:** Map en memoria, `session_id` = `crypto.randomUUID()`, cookie firmada con HMAC-SHA256 usando `SESSION_SECRET`
 - **CORS:** Solo permite el origen de `VITE_APP_URL` en producción. En dev, `localhost:5173`.
 
 ### Herramientas de calidad
+
 - **Linter:** OxLint (`bunx oxlint`)
 - **Formatter:** OxFmt o Biome (`bunx biome format`)
 - **Sin ESLint, sin Prettier**
@@ -173,6 +178,7 @@ Cookie: session_id=...
 ```
 
 El servidor:
+
 1. Valida y decodifica la cookie de sesión
 2. Recupera el token de la session store
 3. Reenvía la request a `https://api.github.com/graphql` con el token
@@ -185,6 +191,7 @@ El cliente **nunca** ve el token. Si la sesión expiró, el proxy devuelve `401`
 ## GitHub Projects v2 — GraphQL queries clave
 
 ### Listar proyectos del usuario
+
 ```graphql
 query ListProjects($login: String!) {
   user(login: $login) {
@@ -202,13 +209,17 @@ query ListProjects($login: String!) {
 ```
 
 ### Obtener items de un proyecto con campos personalizados
+
 ```graphql
 query GetProjectItems($projectId: ID!, $cursor: String) {
   node(id: $projectId) {
     ... on ProjectV2 {
       title
       items(first: 100, after: $cursor) {
-        pageInfo { hasNextPage endCursor }
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
         nodes {
           id
           type
@@ -216,19 +227,35 @@ query GetProjectItems($projectId: ID!, $cursor: String) {
             nodes {
               ... on ProjectV2ItemFieldTextValue {
                 text
-                field { ... on ProjectV2FieldCommon { name } }
+                field {
+                  ... on ProjectV2FieldCommon {
+                    name
+                  }
+                }
               }
               ... on ProjectV2ItemFieldDateValue {
                 date
-                field { ... on ProjectV2FieldCommon { name } }
+                field {
+                  ... on ProjectV2FieldCommon {
+                    name
+                  }
+                }
               }
               ... on ProjectV2ItemFieldSingleSelectValue {
                 name
-                field { ... on ProjectV2FieldCommon { name } }
+                field {
+                  ... on ProjectV2FieldCommon {
+                    name
+                  }
+                }
               }
               ... on ProjectV2ItemFieldNumberValue {
                 number
-                field { ... on ProjectV2FieldCommon { name } }
+                field {
+                  ... on ProjectV2FieldCommon {
+                    name
+                  }
+                }
               }
             }
           }
@@ -239,10 +266,16 @@ query GetProjectItems($projectId: ID!, $cursor: String) {
               url
               state
               assignees(first: 5) {
-                nodes { login avatarUrl }
+                nodes {
+                  login
+                  avatarUrl
+                }
               }
               labels(first: 10) {
-                nodes { name color }
+                nodes {
+                  name
+                  color
+                }
               }
               createdAt
               closedAt
@@ -269,12 +302,12 @@ query GetProjectItems($projectId: ID!, $cursor: String) {
 export type GanttItem = {
   id: string
   title: string
-  code: string          // extraído del prefijo del título: "[IS-E1]" → "IS"
+  code: string // extraído del prefijo del título: "[IS-E1]" → "IS"
   start: Date
   end: Date
   status: string
   assignees: string[]
-  progress: number      // 0-1, derivado del status
+  progress: number // 0-1, derivado del status
 }
 
 // Derivar código de asignatura del título del issue
@@ -295,13 +328,14 @@ function estimateDates(item: ProjectItem): { start: Date; end: Date } {
 ```
 
 ### Progress por status
+
 ```typescript
 const PROGRESS: Record<string, number> = {
-  'Done': 1,
+  Done: 1,
   'In review': 0.85,
   'In progress': 0.55,
   'To do': 0,
-  'Backlog': 0,
+  Backlog: 0,
 }
 ```
 
@@ -310,36 +344,39 @@ const PROGRESS: Record<string, number> = {
 ## Diseño visual
 
 ### Paleta Eternum
+
 ```css
 /* src/client/styles/globals.css */
 :root {
-  --navy:   #0F2854;
-  --blue:   #1C4D8D;
-  --mid:    #4988C4;
-  --sky:    #BDE8F5;
+  --navy: #0f2854;
+  --blue: #1c4d8d;
+  --mid: #4988c4;
+  --sky: #bde8f5;
 
   /* Asignaturas */
-  --col-IS:  #4988C4;
-  --col-UTU: #64CCC5;
-  --col-FS:  #7B68EE;
-  --col-ASO: #F4A261;
+  --col-IS: #4988c4;
+  --col-UTU: #64ccc5;
+  --col-FS: #7b68ee;
+  --col-ASO: #f4a261;
 
   /* Semantic */
-  --bg:      #07172e;
-  --bg2:     #0d2040;
-  --border:  #1e3a5f;
-  --text:    #e8f4fd;
-  --muted:   #7aa3c8;
+  --bg: #07172e;
+  --bg2: #0d2040;
+  --border: #1e3a5f;
+  --text: #e8f4fd;
+  --muted: #7aa3c8;
 }
 ```
 
 ### Tipografía
+
 - **Display / headings:** DM Serif Display
 - **UI / body:** DM Sans (weights: 300, 400, 500, 600)
 - **Monoespaciado / IDs / código:** DM Mono (weights: 400, 500)
 - Cargadas desde Google Fonts en `index.html`
 
 ### Principios de diseño
+
 - Dark theme exclusivo (no dark/light toggle — es una decisión de producto)
 - Bordes sutiles (`var(--border)`), nunca sombras agresivas
 - Íconos Lucide exclusivamente. Sin emojis, sin decoración
@@ -351,16 +388,19 @@ const PROGRESS: Record<string, number> = {
 ## Vistas de la app
 
 ### 1. Landing / Login (`/`)
+
 - Logo + tagline de la app
 - Botón "Login with GitHub" (Shadcn `<Button>` con ícono `Github` de Lucide)
 - Sin formulario, sin campos. Solo OAuth.
 
 ### 2. Dashboard — selector de proyecto (`/dashboard`)
+
 - Lista de proyectos GitHub del usuario autenticado
 - Cards con nombre, última actualización, cantidad de items
 - Click → navega a `/gantt/:projectId`
 
 ### 3. Vista Gantt (`/gantt/:projectId`)
+
 - Header con nombre del proyecto + filtros (asignatura, status, assignee)
 - Timeline con milestones automáticos detectados de los campos de fecha
 - Barra lateral sticky con lista de tareas (nombre + assignees)
@@ -370,6 +410,7 @@ const PROGRESS: Record<string, number> = {
 - Modo embed (`?embed=true`): sin header de autenticación, solo el Gantt. Requiere que el proyecto sea público.
 
 ### 4. Vista Métricas (`/metrics/:projectId`)
+
 - **Burndown chart:** items cerrados acumulados vs. línea ideal
 - **Velocidad:** items completados por semana (barras)
 - **Donut de estados:** distribución actual de todos los items
@@ -407,6 +448,7 @@ bunx shadcn@latest add <component>
 ```
 
 ### `package.json` scripts esperados
+
 ```json
 {
   "scripts": {
@@ -425,6 +467,7 @@ bunx shadcn@latest add <component>
 ## Variables de entorno
 
 ### `.env.example`
+
 ```bash
 # GitHub OAuth App credentials
 # Crear en: github.com/settings/developers → OAuth Apps
@@ -463,12 +506,14 @@ VITE_APP_URL=http://localhost:5173
 ## Convenciones de código
 
 ### TypeScript
+
 - `strict: true` en `tsconfig.json`
 - Sin `any` explícito. Usar `unknown` + type guards cuando sea necesario
 - Types antes que interfaces para tipos de datos, interfaces para contratos de componentes
 - Exports nombrados siempre. Sin `export default` en módulos de lib. `export default` solo en componentes React (convención de React Router)
 
 ### Componentes React
+
 ```tsx
 // Estructura esperada de un componente
 import { type FC } from 'react'
@@ -490,16 +535,14 @@ export default function MiComponente({ title, icon: Icon }: Props) {
 ```
 
 ### Fetch al proxy
+
 ```typescript
 // src/client/lib/github.ts
-export async function githubQuery<T>(
-  query: string,
-  variables: Record<string, unknown> = {}
-): Promise<T> {
+export async function githubQuery<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
   const res = await fetch('/api/github', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',   // ← siempre, para enviar la cookie
+    credentials: 'include', // ← siempre, para enviar la cookie
     body: JSON.stringify({ query, variables }),
   })
 
@@ -514,6 +557,7 @@ export async function githubQuery<T>(
 ```
 
 ### TanStack Query
+
 ```typescript
 // src/client/hooks/useProject.ts
 import { useQuery } from '@tanstack/react-query'
@@ -523,7 +567,7 @@ export function useProject(projectId: string) {
   return useQuery({
     queryKey: ['project', projectId],
     queryFn: () => githubQuery(GET_PROJECT_ITEMS, { projectId }),
-    staleTime: 1000 * 60 * 5,   // 5 minutos
+    staleTime: 1000 * 60 * 5, // 5 minutos
     retry: 1,
   })
 }

@@ -25,10 +25,7 @@ export function getProject(id: string): ManualProject | undefined {
   return projects.get(id)
 }
 
-export function updateProject(
-  id: string,
-  data: { title?: string; tasks?: ManualTask[] }
-): ManualProject | undefined {
+export function updateProject(id: string, data: { title?: string; tasks?: ManualTask[] }): ManualProject | undefined {
   const project = projects.get(id)
   if (!project) return undefined
   if (data.title !== undefined) project.title = data.title
@@ -37,10 +34,7 @@ export function updateProject(
   return project
 }
 
-export function updateCalendar(
-  id: string,
-  calendar: Partial<CalendarConfig>
-): ManualProject | undefined {
+export function updateCalendar(id: string, calendar: Partial<CalendarConfig>): ManualProject | undefined {
   const project = projects.get(id)
   if (!project) return undefined
 
@@ -111,7 +105,10 @@ export function getProjectByShareId(shareId: string): ManualProject | undefined 
 export function hasDependencyCycle(tasks: ManualTask[]): boolean {
   const adj = new Map<string, string[]>()
   for (const task of tasks) {
-    adj.set(task.id, (task.dependencies ?? []).map((d: Dependency) => d.taskId))
+    adj.set(
+      task.id,
+      (task.dependencies ?? []).map((d: Dependency) => d.taskId)
+    )
   }
 
   const visited = new Set<string>()

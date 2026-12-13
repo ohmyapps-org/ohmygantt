@@ -1,4 +1,4 @@
-import type { GanttItem } from './gantt'
+import type { GanttItem, Dependency } from './gantt'
 
 type SerializedItem = {
   id: string
@@ -15,7 +15,7 @@ type SerializedItem = {
   iteration: string | null
   milestone: { title: string; description: string; dueOn: string | null } | null
   description?: string
-  dependencies?: string[]
+  dependencies?: Dependency[]
 }
 
 function serialize(items: GanttItem[]): SerializedItem[] {

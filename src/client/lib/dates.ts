@@ -67,9 +67,7 @@ export function getMonthSpans(start: Date, end: Date, dayWidth: number): MonthSp
     }
 
     spans.push({
-      label: new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(
-        new Date(year, month, 1)
-      ),
+      label: new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(new Date(year, month, 1)),
       days,
       startOffset: spanStart * dayWidth,
     })

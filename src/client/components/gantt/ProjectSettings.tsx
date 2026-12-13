@@ -17,7 +17,7 @@ const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 export default function ProjectSettings({ calendar, onCalendarChange }: Props) {
   const [open, setOpen] = useState(false)
   const [activeTab, setActiveTab] = useState<'calendar'>('calendar')
-  const [presets, setPresets] = useState<CalendarPreset[]>(CALENDAR_PRESETS_STATIC as CalendarPreset[])
+  const [presets, setPresets] = useState<CalendarPreset[]>(CALENDAR_PRESETS_STATIC)
   const [saving, setSaving] = useState(false)
   const [newDay, setNewDay] = useState('')
   const [newRecurMonth, setNewRecurMonth] = useState(1)
@@ -25,7 +25,9 @@ export default function ProjectSettings({ calendar, onCalendarChange }: Props) {
 
   useEffect(() => {
     if (!open) return
-    getCalendarPresets().then(setPresets).catch(() => {})
+    getCalendarPresets()
+      .then(setPresets)
+      .catch(() => {})
   }, [open])
 
   async function save(patch: Partial<CalendarConfig>) {

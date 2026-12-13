@@ -20,13 +20,7 @@ export function Avatar({
       )}
       style={{ width: size, height: size }}
     >
-      {src && (
-        <AvatarPrimitive.Image
-          src={src}
-          alt={fallback}
-          className="h-full w-full object-cover"
-        />
-      )}
+      {src && <AvatarPrimitive.Image src={src} alt={fallback} className="h-full w-full object-cover" />}
       <AvatarPrimitive.Fallback
         className="flex h-full w-full items-center justify-center rounded-full bg-[#1e3a5f] text-[#7aa3c8] text-xs font-medium"
         delayMs={300}

@@ -140,7 +140,7 @@ export async function handleTrello(req: Request): Promise<Response | null> {
 
       // Fetch cards
       const cardsRes = await fetch(
-        `https://api.trello.com/1/boards/${boardId}/cards?fields=name,due,dueComplete,idList,idLabels,idMembers,url&${auth}`,
+        `https://api.trello.com/1/boards/${boardId}/cards?fields=name,due,dueComplete,idList,idLabels,idMembers,url&${auth}`
       )
       if (!cardsRes.ok) {
         const errText = await cardsRes.text()
@@ -191,7 +191,7 @@ export async function handleTrello(req: Request): Promise<Response | null> {
         {
           status: 200,
           headers: { 'Content-Type': 'application/json' },
-        },
+        }
       )
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
@@ -319,7 +319,9 @@ export async function handleTrello(req: Request): Promise<Response | null> {
         fetch(`https://api.trello.com/1/boards/${boardId}?fields=name&${auth}`),
         fetch(`https://api.trello.com/1/boards/${boardId}/lists?fields=name&${auth}`),
         fetch(`https://api.trello.com/1/boards/${boardId}/labels?fields=name,color&${auth}`),
-        fetch(`https://api.trello.com/1/boards/${boardId}/cards?fields=name,due,dueComplete,idList,idLabels,idMembers,url&${auth}`),
+        fetch(
+          `https://api.trello.com/1/boards/${boardId}/cards?fields=name,due,dueComplete,idList,idLabels,idMembers,url&${auth}`
+        ),
       ])
 
       if (!boardRes.ok) {
@@ -431,7 +433,7 @@ export async function handleTrello(req: Request): Promise<Response | null> {
       {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
-      },
+      }
     )
   }
 

@@ -42,7 +42,9 @@ export default function IndexRoute() {
 
   useEffect(() => {
     if (menuOpen) {
-      listManualProjects().then(setPrevProjects).catch(() => {})
+      listManualProjects()
+        .then(setPrevProjects)
+        .catch(() => {})
     }
   }, [menuOpen])
 
@@ -78,8 +80,8 @@ export default function IndexRoute() {
         </div>
 
         <p className="max-w-sm text-[#7aa3c8] text-sm leading-relaxed">
-          Generate interactive Gantt charts and progress metrics from GitHub Projects or create
-          your own task list manually.
+          Generate interactive Gantt charts and progress metrics from GitHub Projects or create your own task list
+          manually.
         </p>
 
         <div className="flex flex-col gap-3 w-full max-w-xs">
@@ -162,9 +164,7 @@ export default function IndexRoute() {
                 )}
 
                 {prevProjects.length === 0 && (
-                  <p className="text-xs text-[#1e3a5f] text-center pt-2">
-                    No previous projects found.
-                  </p>
+                  <p className="text-xs text-[#1e3a5f] text-center pt-2">No previous projects found.</p>
                 )}
               </div>
             </DialogContent>
@@ -179,8 +179,7 @@ export default function IndexRoute() {
       <div
         className="pointer-events-none fixed inset-0 -z-10"
         style={{
-          background:
-            'radial-gradient(ellipse 60% 50% at 50% 0%, #1C4D8D18, transparent)',
+          background: 'radial-gradient(ellipse 60% 50% at 50% 0%, #1C4D8D18, transparent)',
         }}
       />
     </div>
