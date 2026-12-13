@@ -15,13 +15,6 @@ type Props = {
 
 const DEP_TYPES: DependencyType[] = ['FS', 'SS', 'FF', 'SF']
 
-const DEP_TYPE_LABELS: Record<DependencyType, string> = {
-  FS: 'Finish → Start',
-  SS: 'Start → Start',
-  FF: 'Finish → Finish',
-  SF: 'Start → Finish',
-}
-
 function DepBadge({
   dep,
   label,

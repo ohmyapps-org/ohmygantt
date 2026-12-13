@@ -1,7 +1,8 @@
 // Static copy of presets for client-side use (avoids a fetch on every isNonWorkingDay call).
 // These mirror src/server/lib/calendar.ts.
+import type { CalendarPreset } from './manual'
 
-export const CALENDAR_PRESETS_STATIC = [
+export const CALENDAR_PRESETS_STATIC: CalendarPreset[] = [
   {
     country: 'uy',
     name: 'Uruguay',
@@ -97,4 +98,4 @@ export const CALENDAR_PRESETS_STATIC = [
       { month: 12, day: 25, name: 'Navidad' },
     ],
   },
-] as const
+]
